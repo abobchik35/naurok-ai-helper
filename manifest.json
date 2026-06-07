@@ -1,0 +1,46 @@
+{
+  "manifest_version": 3,
+  "name": "AI Helper — НаУрок",
+  "version": "13.1.4",
+  "description": "Помічник для тестів НаУрок з безкоштовним ШІ та опційним Gemini",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>",
+    "*://*.naurok.com.ua/*",
+    "*://*.naurok.ua/*",
+    "https://g4f.space/*",
+    "https://generativelanguage.googleapis.com/*",
+    "https://js.puter.com/*",
+    "https://api.puter.com/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.naurok.com.ua/*",
+        "*://*.naurok.ua/*"
+      ],
+      "js": [
+        "config.js",
+        "keys.js",
+        "auth.js",
+        "content.js"
+      ],
+      "css": [
+        "styles.css"
+      ]
+    }
+  ]
+}
